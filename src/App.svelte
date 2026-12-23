@@ -1,6 +1,7 @@
 <script lang="ts">
   import Icon from './components/Icon.svelte';
   import type { IconName } from './lib/icons';
+  import { t } from './lib/i18n';
   import type { Component } from 'svelte';
   import { App as CapApp } from '@capacitor/app';
   import { errMsg, getProfile, type Profile } from './lib/db';
@@ -16,6 +17,7 @@
     '/coach': () => import('./screens/Coach.svelte'),
     '/habits': () => import('./screens/Habits.svelte'),
     '/walk': () => import('./screens/Walk.svelte'),
+    '/run': () => import('./screens/Walk.svelte'),
     '/profile': () => import('./screens/Setup.svelte'),
   };
 
@@ -76,7 +78,7 @@
 </main>
 {#if ready && profile}
   <nav aria-label="Main">
-    {#each [['/', 'home', 'Home'], ['/workout', 'fitness_center', 'Workout'], ['/food', 'restaurant', 'Food'], ['/progress', 'monitoring', 'Progress'], ['/profile', 'person', 'Profile']] as [href, icon, text]}
+    {#each [['/', 'home', t('home')], ['/workout', 'fitness_center', t('workout')], ['/food', 'restaurant', t('food')], ['/progress', 'monitoring', t('progress')], ['/profile', 'person', t('profile')]] as [href, icon, text]}
       <a href="#{href}" aria-current={route === href ? 'page' : undefined}><Icon name={icon as IconName} />{text}</a>
     {/each}
   </nav>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from '../components/Icon.svelte';
+  import { t as tr } from '../lib/i18n';
   import Card from '../components/Card.svelte';
   import Ring from '../components/Ring.svelte';
   import { addWater, errMsg, getSwaps, latestWeight, list, todayChoice, todayTotals, type Profile, type Workout } from '../lib/db';
@@ -32,7 +33,7 @@
 </script>
 
 <p class="muted date">{now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-<h1>Today</h1>
+<h1>{tr('today')}</h1>
 {#await data then [, , ws]}
   <div class="weekstrip" aria-label="This week">
     {#each week as d}
@@ -49,7 +50,7 @@
   {#if todays}
     <h2><Icon name="fitness_center" />Today's workout</h2>
     <p><b>{todays.length} exercises</b> <span class="muted">· {todays.map((i) => i.ex.name).join(', ')}</span></p>
-    <a class="btn primary" href="#/workout">START TRAINING</a>
+    <a class="btn primary" href="#/workout">{tr('start_training')}</a>
   {:else}
     <h2>Rest day today</h2>
     <a class="btn" href="#/workout">Train anyway →</a>
@@ -83,12 +84,12 @@
     </form>
     {#if waterError}<p class="error" role="alert">{waterError}</p>{/if}
     <div class="row water">
-      <a class="card today" href="#/weigh"><Icon name="monitor_weight" />Weigh in</a>
-      <a class="card today" href="#/food"><Icon name="restaurant" />Add food</a>
+      <a class="card today" href="#/weigh"><Icon name="monitor_weight" />{tr('weigh_in')}</a>
+      <a class="card today" href="#/food"><Icon name="restaurant" />{tr('add_food')}</a>
     </div>
-    <a class="card today" href="#/walk"><Icon name="directions_walk" />Walk tracker <b>→</b></a>
-    <a class="card today" href="#/coach"><Icon name="chat" />Ask the coach <b>→</b></a>
-    <a class="card today" href="#/habits"><Icon name="sports_bar" />Beer & smoking <b>→</b></a>
+    <a class="card today" href="#/walk"><Icon name="directions_walk" />{tr('walk_run')} <b>→</b></a>
+    <a class="card today" href="#/coach"><Icon name="chat" />{tr('ask_coach')} <b>→</b></a>
+    <a class="card today" href="#/habits"><Icon name="sports_bar" />{tr('beer_smoking')} <b>→</b></a>
   {/if}
 {:catch e}
   <p class="error" role="alert">{errMsg(e)}</p>

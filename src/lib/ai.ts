@@ -1,10 +1,11 @@
 // Calls the Supabase "ai" Edge Function. The AI key lives only in Supabase secrets.
+import { aiLang } from './i18n';
 import { list, type Habit, type Meal, type SetRow, type Weight, type Workout } from './db';
 
 export const aiReady = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
 export const NOT_READY = 'AI is not set up yet (needs Supabase). Please enter it by hand.';
 
-export async function askAI<T>(action: 'weight' | 'food' | 'plan' | 'coach' | 'diet', data: object): Promise<T> {
+export async function askAI<T>(action: 'weight' | 'food' | 'plan' | 'coach' | 'diet' | 'machine', data: object): Promise<T> {
   if (!aiReady) throw new Error(NOT_READY);
   const { sb } = await import('./supabase');
   // No login screen: an anonymous Supabase user is created once and kept on the phone.
@@ -13,7 +14,7 @@ export async function askAI<T>(action: 'weight' | 'food' | 'plan' | 'coach' | 'd
     const { error } = await sb.auth.signInAnonymously();
     if (error) throw error;
   }
-  const { data: out, error } = await sb.functions.invoke('ai', { body: { action, data } });
+  const { data: out, error } = await sb.functions.invoke('ai', { body: { action, data: { ...data, lang: aiLang } } });
   if (error) {
     const body = await error.context?.json?.().catch(() => null);
     throw new Error(body?.error ?? error.message);

@@ -59,7 +59,12 @@ fieldset { margin: 12px 0; border: 1px solid var(--border); border-radius: 16px;
 .row { display: flex; align-items: center; gap: 8px; }
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px; margin-bottom: 12px; }
 .card h2 { margin: 0 0 4px; font-size: 16px; font-weight: 500; color: var(--muted); }
-.card p { margin: 0; }
+.card p { margin: 0 0 10px; }
+.card > :last-child, .card > :last-child p:last-child { margin-bottom: 0; }
+main > h2 { margin: 28px 0 12px; }
+main > p, main > .row, main > form { margin: 12px 0 16px; }
+.row + .row, .card .row { margin-top: 10px; }
+button.primary + p, button.primary + .row, p + button.primary, .row + button.primary { margin-top: 12px; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .num { font-size: 28px; font-weight: 800; color: var(--accent); }
 .muted { color: var(--muted); }
@@ -185,9 +190,9 @@ h2 .icon { color: var(--accent); }
 @keyframes pulse { from { transform: scale(1); opacity: 1; } to { transform: scale(3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .map .pulse { animation: none; } }
 .map .osm { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: #333; background: rgba(255, 255, 255, 0.8); padding: 0 4px; border-radius: 4px; }
-.map .overlay { position: absolute; top: 12px; left: 12px; }
-.map .overlay span { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--card); backdrop-filter: blur(18px); border: 1px solid var(--border); color: var(--text); font-weight: 600; }
-.map .overlay .rec { color: #ef4444; }
+.overlay { position: absolute; top: 12px; left: 12px; }
+.overlay span { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--card); backdrop-filter: blur(18px); border: 1px solid var(--border); color: var(--text); font-weight: 600; }
+.overlay .rec { color: #ef4444; }
 .walkhead { display: flex; justify-content: space-between; align-items: center; }
 .walkstats { text-align: center; }
 .walkstats .big-value { font-size: 64px; margin: 0; }
@@ -201,3 +206,24 @@ h2 .icon { color: var(--accent); }
 .walkcard .num { color: var(--accent); font-size: inherit; font-weight: 700; }
 .walkhead .num { font-size: 20px; color: var(--accent); }
 .walkcard.sel { border-color: var(--accent); }
+.map .plan { stroke: #3b82f6; stroke-width: 6; stroke-dasharray: 1 11; }
+.map .pin { fill: #ef4444; stroke: #fff; stroke-width: 2; }
+.map .pinhole { fill: #fff; stroke: none; }
+.overlay .x { min-height: 0; padding: 0 0 0 8px; background: none; border: 0; box-shadow: none; color: var(--muted); }
+.place { display: block; width: 100%; min-height: 44px; margin-bottom: 6px; padding: 8px 14px; border-radius: 14px; text-align: start; font-size: 14px; }
+progress { width: 100%; height: 10px; margin: 8px 0 4px; accent-color: #22c55e; }
+.card label.ask { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
+
+/* Smooth map (LiveMap): markers drawn as CSS dots. */
+.map .gl { position: absolute; inset: 0; }
+.map > p { position: relative; }
+.mk { width: 16px; height: 16px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px #0006; }
+.mk.start { background: #22c55e; }
+.mk.finish { background: #ef4444; }
+.mk.here { background: #3b82f6; }
+.mk.here.live { animation: ring 1.6s ease-out infinite; }
+@keyframes ring { from { box-shadow: 0 0 0 0 #3b82f699; } to { box-shadow: 0 0 0 18px #3b82f600; } }
+@media (prefers-reduced-motion: reduce) { .mk.here.live { animation: none; } }
+.mk.pin { width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #ef4444; border-width: 2px; }
+.mk.pin::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+nav, .timer { z-index: 10; } /* above the map controls */

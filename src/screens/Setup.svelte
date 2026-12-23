@@ -5,6 +5,7 @@
   import { errMsg, saveProfile, addWeight, latestWeight, type Profile } from '../lib/db';
   import { ACTIVITY, ageOn, birthFromAge, bmi, canLoseWeight } from '../lib/calc';
   import { getTheme, setTheme, type Theme } from '../lib/theme';
+  import { LANGS, lang, setLang, t } from '../lib/i18n';
 
   let { profile, onsaved }: { profile: Profile | null; onsaved: (p: Profile) => void } = $props();
   const p = profile;
@@ -101,14 +102,21 @@
     </div>
     <div class="card">{@render steps[step]()}</div>
   {:else}
-    <h1>Your profile</h1>
+    <h1>{t('your_profile')}</h1>
     <div class="card">
-      <h2 class="ask">Theme</h2>
+      <h2 class="ask">{t('theme')}</h2>
       <div class="chips" role="group" aria-label="Theme">
         {#each [['system', 'smartphone', 'System'], ['light', 'light_mode', 'Light'], ['dark', 'dark_mode', 'Dark']] as [value, icon, text]}
           <button type="button" aria-pressed={theme === value} onclick={() => setTheme((theme = value as Theme))}><Icon name={icon as IconName} />{text}</button>
         {/each}
       </div>
+    </div>
+    <div class="card">
+      <label class="ask" for="lang">{t('language')}</label>
+      <select id="lang" value={lang} onchange={(e) => setLang(e.currentTarget.value)}>
+        {#each LANGS as l}<option value={l.code}>{l.name}</option>{/each}
+      </select>
+      <p class="muted">Main buttons and AI answers use this language.</p>
     </div>
     {#each steps as s}<div class="card">{@render s()}</div>{/each}
   {/if}

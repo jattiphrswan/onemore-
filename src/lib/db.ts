@@ -17,7 +17,7 @@ export type Workout = {
 /** A beer (ml + strength %) or one cigarette. */
 export type Habit = { id: string; kind: 'beer' | 'cig'; ml?: number; abv?: number; at: string };
 /** A GPS-tracked walk or run. */
-export type Walk = { id: string; start: string; end: string; m: number; kcal: number; pts: Point[] };
+export type Walk = { id: string; kind?: 'walk' | 'run'; start: string; end: string; m: number; kcal: number; pts: Point[] };
 export type SetRow = { id: string; workout_id: string; exercise_id: string; set_no: number; reps: number; kg: number };
 
 export const list = async <T>(key: 'weights' | 'meals' | 'water' | 'workouts' | 'sets' | 'habits' | 'walks') => (await get<T[]>(key)) ?? [];

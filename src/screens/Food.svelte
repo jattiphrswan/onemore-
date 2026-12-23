@@ -3,6 +3,7 @@
   import NumberInput from '../components/NumberInput.svelte';
   import DietTips from '../components/DietTips.svelte';
   import PhotoButton from '../components/PhotoButton.svelte';
+  import { t } from '../lib/i18n';
   import { askAI } from '../lib/ai';
   import { addMeal, deleteMeal, errMsg, list, type Meal, type Profile } from '../lib/db';
   import { dayKey } from '../lib/calc';
@@ -82,7 +83,7 @@
 <h1>Food</h1>
 <DietTips {profile} />
 <div class="grid">
-  <PhotoButton label="Food photo" onphoto={(image) => estimate({ image })} />
+  <PhotoButton label={t('food_photo')} onphoto={(image) => estimate({ image })} />
   <button disabled={asking || !name.trim()} onclick={() => estimate({ text: name.trim() })}><Icon name="smart_toy" />Estimate text</button>
 </div>
 {#if asking}<p role="status">⏳ Estimating…</p>{/if}

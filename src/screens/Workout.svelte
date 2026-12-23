@@ -2,6 +2,8 @@
   import Icon from '../components/Icon.svelte';
   import ExerciseCard from '../components/ExerciseCard.svelte';
   import PlanAdvice from '../components/PlanAdvice.svelte';
+  import MachineScan from '../components/MachineScan.svelte';
+  import { t } from '../lib/i18n';
   import RestTimer from '../components/RestTimer.svelte';
   import * as db from '../lib/db';
   import { workoutKcal, workoutMet } from '../lib/calc';
@@ -69,7 +71,8 @@
   }
 </script>
 
-<h1>Workout</h1>
+<h1>{t('workout')}</h1>
+<MachineScan />
 <p class="muted">Your plan:</p>
 <div class="chips" role="group" aria-label="Plan day">
   {#each days as d}

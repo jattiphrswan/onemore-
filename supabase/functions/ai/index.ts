@@ -43,21 +43,32 @@ const ACTIONS: Record<string, { prompt: string; schema: object; safety?: boolean
     }),
     safety: true,
   },
+  machine: {
+    prompt: 'Name the gym machine or equipment in this photo. Give the main muscles it works, 3 to 5 simple steps to use it safely, and 2 or 3 common mistakes. If it is not gym equipment or the photo is unclear, set known=false. Never guess. Follow the safety rules.',
+    schema: obj({ known: { type: 'boolean' }, name: str, muscles: { type: 'array', items: str }, steps: { type: 'array', items: str }, mistakes: { type: 'array', items: str }, confidence: conf }),
+    safety: true,
+  },
   coach: {
-    prompt: "You are a friendly gym coach. Use short, simple English and the user's real logs. Never invent data. Follow the safety rules.",
+    prompt: "You are a friendly gym coach. Use short, simple words and the user's real logs. Never invent data. Follow the safety rules.",
     schema: obj({ reply: str }),
     safety: true,
   },
 };
 
+// Languages the app offers. Only these names reach the prompt.
+const LANGS = ['English', 'Hindi', 'Bengali', 'Marathi', 'Telugu', 'Tamil', 'Gujarati', 'Urdu', 'Kannada', 'Odia', 'Malayalam', 'Punjabi', 'Assamese'];
+
 function callAI(action: string, data: Record<string, unknown>) {
   const a = ACTIONS[action];
-  const { image, ...rest } = data;
+  const { image, lang, ...rest } = data;
+  const language = LANGS.includes(lang as string) ? lang : 'English';
+  const prompt = `${a.prompt}
+Write every text meant for the user in ${language}. Keep JSON keys, IDs and numbers unchanged.`;
   return askProvider({
-    system: a.safety ? `${a.prompt}
+    system: a.safety ? `${prompt}
 
 Safety rules:
-${SAFETY}` : a.prompt,
+${SAFETY}` : prompt,
     schema: a.schema,
     text: JSON.stringify(rest),
     image: typeof image === 'string' ? image : undefined,

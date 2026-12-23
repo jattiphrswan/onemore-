@@ -7,6 +7,9 @@ A personal gym app for Android. It tracks workouts, weight, food, water, beer an
 - **Workouts:** a weekly plan for your goal, sets and reps logging, a rest timer, exercise swaps and a summary with sweat loss and personal bests.
 - **Home:** a week strip, calorie / protein / water rings and today's plan.
 - **Food and water:** log meals and water. The AI estimates calories from a photo or text, and gives diet tips.
+- **Walk & run:** GPS tracking with the screen off, live map, run goals, place search, tap-to-pin and walking routes A→B.
+- **Gym machines:** take a photo and the AI explains the machine and how to use it.
+- **Languages:** English and 12 Indian languages; AI answers in your language.
 - **Weight:** log by hand or read it from a photo of the scale. Progress charts show weight, calories and best lifts.
 - **Beer and smoking:** a daily effect scale and a 7-day view.
 - **AI coach:** chat and plan suggestions. Every AI answer is shown to you before anything is saved.
@@ -33,6 +36,10 @@ Svelte 5, Vite, TypeScript, plain CSS, Capacitor (Android), idb-keyval (storage 
    ```
 
 AI setup (Supabase project, AI key, deploy): see [docs/AI-SETUP.md](docs/AI-SETUP.md).
+
+### Maps
+
+The live map uses MapLibre GL with free OpenFreeMap tiles. Walking routes and place search use free OpenStreetMap services (FOSSGIS routing and Nominatim). No key or card needed.
 
 ## Build the APK
 
