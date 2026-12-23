@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+*.jks
+*.keystore
+supabase/.temp
+.claude

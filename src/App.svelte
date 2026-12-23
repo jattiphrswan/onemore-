@@ -1,0 +1,83 @@
+<script lang="ts">
+  import Icon from './components/Icon.svelte';
+  import type { IconName } from './lib/icons';
+  import type { Component } from 'svelte';
+  import { App as CapApp } from '@capacitor/app';
+  import { errMsg, getProfile, type Profile } from './lib/db';
+
+  type Loader = () => Promise<{ default: Component<any> }>;
+  const screens: Record<string, Loader> = {
+    '/': () => import('./screens/Home.svelte'),
+    '/workout': () => import('./screens/Workout.svelte'),
+    '/summary': () => import('./screens/Summary.svelte'),
+    '/weigh': () => import('./screens/Weigh.svelte'),
+    '/food': () => import('./screens/Food.svelte'),
+    '/progress': () => import('./screens/Progress.svelte'),
+    '/coach': () => import('./screens/Coach.svelte'),
+    '/habits': () => import('./screens/Habits.svelte'),
+    '/walk': () => import('./screens/Walk.svelte'),
+    '/profile': () => import('./screens/Setup.svelte'),
+  };
+
+  let profile = $state<Profile | null>(null);
+  let ready = $state(false), error = $state(''), online = $state(navigator.onLine);
+  // The path without ?query, e.g. '#/weigh?tag=after' → '/weigh'.
+  const path = () => location.hash.slice(1).split('?')[0] || '/';
+  let route = $state(path());
+
+  async function load() {
+    ready = false;
+    error = '';
+    try {
+      profile = await getProfile();
+    } catch (e) {
+      error = errMsg(e);
+    }
+    ready = true;
+  }
+  load();
+
+  // Android back button: previous screen, or close the app on the first screen.
+  CapApp.addListener('backButton', ({ canGoBack }) => (canGoBack ? history.back() : CapApp.exitApp()));
+
+  const view = $derived(
+    !profile ? import('./screens/Setup.svelte')
+    : (screens[route] ?? screens['/'])(),
+  );
+
+  function saved(p: Profile) {
+    profile = p;
+    location.hash = '#/';
+  }
+</script>
+
+<svelte:window
+  onhashchange={() => (route = path())}
+  ononline={() => (online = true)}
+  onoffline={() => (online = false)}
+/>
+
+{#if !online}<p class="offline" role="status">You are offline</p>{/if}
+<main>
+  {#if !ready}
+    <p role="status">Loading…</p>
+  {:else if error}
+    <p class="error" role="alert">{error}</p>
+    <button onclick={load}>Retry</button>
+  {:else}
+    {#await view}
+      <p role="status">Loading…</p>
+    {:then m}
+      <m.default {profile} onsaved={saved} />
+    {:catch e}
+      <p class="error" role="alert">{errMsg(e)}</p>
+    {/await}
+  {/if}
+</main>
+{#if ready && profile}
+  <nav aria-label="Main">
+    {#each [['/', 'home', 'Home'], ['/workout', 'fitness_center', 'Workout'], ['/food', 'restaurant', 'Food'], ['/progress', 'monitoring', 'Progress'], ['/profile', 'person', 'Profile']] as [href, icon, text]}
+      <a href="#{href}" aria-current={route === href ? 'page' : undefined}><Icon name={icon as IconName} />{text}</a>
+    {/each}
+  </nav>
+{/if}

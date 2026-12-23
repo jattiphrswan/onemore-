@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OneMore logo (squat with barbell) from resources/icon.svg, centred inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="480" android:viewportHeight="480">
+    <group android:translateX="-100" android:translateY="41">
+        <path android:pathData="M286,242L336,160" android:strokeColor="#141414" android:strokeWidth="36"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M286,242L392,238" android:strokeColor="#141414" android:strokeWidth="33"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M392,238L356,303" android:strokeColor="#141414" android:strokeWidth="25"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M354,306H402" android:strokeColor="#141414" android:strokeWidth="19"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M342,160L362,196L326,170" android:strokeColor="#141414" android:strokeWidth="14"
+            android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M354,106a24,24 0 1,0 48,0a24,24 0 1,0 -48,0" android:fillColor="#141414" />
+        <path android:pathData="M275,142a41,41 0 1,0 82,0a41,41 0 1,0 -82,0" android:fillColor="#141414"
+            android:strokeColor="#FFD60A" android:strokeWidth="7" />
+        <path android:pathData="M293,142a23,23 0 1,0 46,0a23,23 0 1,0 -46,0" android:strokeColor="#FFD60A"
+            android:strokeWidth="5" />
+        <path android:pathData="M309,142a7,7 0 1,0 14,0a7,7 0 1,0 -14,0" android:fillColor="#FFD60A" />
+    </group>
+</vector>

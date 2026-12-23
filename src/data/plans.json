@@ -1,0 +1,35 @@
+{
+  "bulky": {
+    "mon": [["Barbell_Bench_Press_-_Medium_Grip", 4, 6, 8], ["Bent_Over_Barbell_Row", 4, 8, 8], ["Barbell_Shoulder_Press", 3, 8, 10], ["Wide-Grip_Lat_Pulldown", 3, 10, 10], ["Barbell_Curl", 3, 12, 12], ["Triceps_Pushdown", 3, 12, 12]],
+    "tue": [["Barbell_Squat", 4, 6, 8], ["Romanian_Deadlift", 3, 8, 8], ["Leg_Press", 3, 10, 10], ["Lying_Leg_Curls", 3, 12, 12], ["Standing_Calf_Raises", 4, 12, 12]],
+    "thu": [["Incline_Dumbbell_Press", 4, 8, 8], ["Wide-Grip_Lat_Pulldown", 4, 8, 8], ["Seated_Cable_Rows", 3, 10, 10], ["Side_Lateral_Raise", 3, 15, 15], ["Barbell_Curl", 3, 12, 12], ["Triceps_Pushdown", 3, 12, 12]],
+    "fri": [["Barbell_Deadlift", 3, 5, 5], ["Front_Squat_Clean_Grip", 3, 8, 8], ["Dumbbell_Lunges", 3, 10, 10], ["Lying_Leg_Curls", 3, 12, 12], ["Plank", 3, 45, 45]]
+  },
+  "lean": {
+    "mon": [["Barbell_Bench_Press_-_Medium_Grip", 4, 8, 8], ["Barbell_Shoulder_Press", 3, 10, 10], ["Incline_Dumbbell_Press", 3, 10, 10], ["Side_Lateral_Raise", 3, 15, 15], ["Triceps_Pushdown", 3, 12, 12]],
+    "tue": [["Wide-Grip_Lat_Pulldown", 4, 8, 8], ["Bent_Over_Barbell_Row", 4, 8, 8], ["Face_Pull", 3, 15, 15], ["Barbell_Curl", 3, 12, 12]],
+    "wed": [["Barbell_Squat", 4, 8, 8], ["Romanian_Deadlift", 3, 10, 10], ["Dumbbell_Lunges", 3, 10, 10], ["Standing_Calf_Raises", 4, 15, 15]],
+    "fri": [["Incline_Dumbbell_Press", 3, 10, 10], ["Seated_Cable_Rows", 3, 10, 10], ["Side_Lateral_Raise", 3, 15, 15], ["Barbell_Curl", 3, 12, 12], ["Triceps_Pushdown", 3, 12, 12]],
+    "sat": [["Leg_Press", 3, 12, 12], ["Lying_Leg_Curls", 3, 12, 12], ["Plank", 3, 45, 45], ["Walking_Treadmill", 1, 15, 15]]
+  },
+  "thin": {
+    "mon": "full",
+    "wed": "full",
+    "fri": "full",
+    "tue": [["Walking_Treadmill", 1, 30, 40]],
+    "sat": [["Walking_Treadmill", 1, 30, 40]]
+  },
+  "focus": {
+    "push": [["Barbell_Bench_Press_-_Medium_Grip", 4, 8, 8], ["Barbell_Shoulder_Press", 3, 10, 10], ["Incline_Dumbbell_Press", 3, 10, 10], ["Side_Lateral_Raise", 3, 15, 15], ["Triceps_Pushdown", 3, 12, 12]],
+    "pull": [["Wide-Grip_Lat_Pulldown", 4, 8, 8], ["Bent_Over_Barbell_Row", 4, 8, 8], ["Seated_Cable_Rows", 3, 10, 10], ["Face_Pull", 3, 15, 15], ["Barbell_Curl", 3, 12, 12]],
+    "legs": [["Barbell_Squat", 4, 8, 8], ["Romanian_Deadlift", 3, 10, 10], ["Leg_Press", 3, 12, 12], ["Lying_Leg_Curls", 3, 12, 12], ["Standing_Calf_Raises", 4, 15, 15]],
+    "chest": [["Barbell_Bench_Press_-_Medium_Grip", 4, 8, 8], ["Incline_Dumbbell_Press", 3, 10, 10], ["Dumbbell_Bench_Press", 3, 10, 10], ["Dumbbell_Flyes", 3, 12, 12], ["Cable_Crossover", 3, 15, 15]],
+    "back": [["Wide-Grip_Lat_Pulldown", 4, 8, 8], ["Bent_Over_Barbell_Row", 4, 8, 8], ["Seated_Cable_Rows", 3, 10, 10], ["One-Arm_Dumbbell_Row", 3, 10, 10], ["Face_Pull", 3, 15, 15]],
+    "biceps": [["Barbell_Curl", 3, 10, 10], ["Hammer_Curls", 3, 12, 12], ["Incline_Dumbbell_Curl", 3, 12, 12], ["Cable_Preacher_Curl", 3, 12, 12]],
+    "triceps": [["Close-Grip_Barbell_Bench_Press", 3, 8, 8], ["Triceps_Pushdown", 3, 12, 12], ["Cable_Rope_Overhead_Triceps_Extension", 3, 12, 12]],
+    "arms": [["Barbell_Shoulder_Press", 3, 10, 10], ["Side_Lateral_Raise", 3, 15, 15], ["Face_Pull", 3, 15, 15], ["Barbell_Curl", 3, 12, 12], ["Hammer_Curls", 3, 12, 12], ["Triceps_Pushdown", 3, 12, 12]],
+    "abs": [["Plank", 3, 45, 45], ["Crunches", 3, 15, 15], ["Flat_Bench_Lying_Leg_Raise", 3, 12, 12], ["Russian_Twist", 3, 20, 20]],
+    "full": [["Barbell_Squat", 3, 10, 10], ["Dumbbell_Bench_Press", 3, 10, 10], ["Bent_Over_Barbell_Row", 3, 10, 10], ["Romanian_Deadlift", 3, 10, 10], ["Barbell_Shoulder_Press", 2, 12, 12], ["Plank", 3, 30, 30], ["Walking_Treadmill", 1, 15, 15]],
+    "cardio": [["Walking_Treadmill", 1, 30, 40]]
+  }
+}

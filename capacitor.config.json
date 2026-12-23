@@ -1,0 +1,6 @@
+{
+  "appId": "com.mygymapp.app",
+  "appName": "OneMore",
+  "webDir": "dist",
+  "android": { "useLegacyBridge": true }
+}
