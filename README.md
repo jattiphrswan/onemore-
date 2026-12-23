@@ -2,6 +2,16 @@
 
 A personal gym app for Android. It tracks workouts, weight, food, water, beer and smoking, and it has an AI coach. It works offline, and all data stays on the phone.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/home.jpg" width="19%" alt="Home: today's workout and calories" />
+  <img src="docs/screenshots/workout.jpg" width="19%" alt="Workout: exercise with photos, weight and reps" />
+  <img src="docs/screenshots/food.jpg" width="19%" alt="Food: photo or text calorie estimate" />
+  <img src="docs/screenshots/walk.jpg" width="19%" alt="Walk: live map with your location" />
+  <img src="docs/screenshots/run.jpg" width="19%" alt="Run: goal, place search and route to a pin" />
+</p>
+
 ## Features
 
 - **Workouts:** a weekly plan for your goal, sets and reps logging, a rest timer, exercise swaps and a summary with sweat loss and personal bests.
