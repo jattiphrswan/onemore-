@@ -1,6 +1,6 @@
 // Local-only test mode: all data is saved on the phone with idb-keyval. Supabase comes later.
 import { get, set, update } from 'idb-keyval';
-import { beerKcal, type Goal, type Point, type Sex } from './calc';
+import { beerKcal, type Goal, type KgMode, type Point, type Sex } from './calc';
 
 export type Profile = {
   user_id: string; birth_date: string; sex: Sex; height_cm: number; goal: Goal; level: string;
@@ -17,7 +17,7 @@ export type Workout = {
 /** A beer (ml + strength %) or one cigarette. */
 export type Habit = { id: string; kind: 'beer' | 'cig'; ml?: number; abv?: number; at: string };
 /** A GPS-tracked walk or run. */
-export type Walk = { id: string; kind?: 'walk' | 'run'; start: string; end: string; m: number; kcal: number; pts: Point[] };
+export type Walk = { id: string; kind?: 'walk' | 'run' | 'treadmill'; start: string; end: string; m: number; kcal: number; pts: Point[] };
 export type SetRow = { id: string; workout_id: string; exercise_id: string; set_no: number; reps: number; kg: number };
 
 export const list = async <T>(key: 'weights' | 'meals' | 'water' | 'workouts' | 'sets' | 'habits' | 'walks') => (await get<T[]>(key)) ?? [];
@@ -68,6 +68,13 @@ export const setTodayChoice = (key: string) => localStorage.setItem('choice', `$
 export const getSwaps = (): Record<string, string> => JSON.parse(localStorage.getItem('swaps') ?? '{}');
 export const setSwap = (slot: string, id: string) =>
   localStorage.setItem('swaps', JSON.stringify({ ...getSwaps(), [slot]: id }));
+
+/** How the user types weight for each exercise, and their bar (rod) weight. Kept until changed. */
+export const getKgModes = (): Record<string, KgMode> => JSON.parse(localStorage.getItem('kgmodes') ?? '{}');
+export const setKgMode = (id: string, mode: KgMode) =>
+  localStorage.setItem('kgmodes', JSON.stringify({ ...getKgModes(), [id]: mode }));
+export const getBarKg = () => Number(localStorage.getItem('barkg') ?? 20);
+export const setBarKg = (kg: number) => localStorage.setItem('barkg', String(kg));
 
 export const activeWorkout = async () => (await list<Workout>('workouts')).find((w) => !w.ended_at) ?? null;
 

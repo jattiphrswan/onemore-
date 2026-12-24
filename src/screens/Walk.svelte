@@ -2,6 +2,7 @@
   import Icon from '../components/Icon.svelte';
   import RouteMap from '../components/RouteMap.svelte';
   import LiveMap from '../components/LiveMap.svelte';
+  import TreadmillForm from '../components/TreadmillForm.svelte';
   import { routeMetres, walkKcal, type Point } from '../lib/calc';
   import { addWalk, deleteWalk, errMsg, latestWeight, list, type Walk } from '../lib/db';
   import { t } from '../lib/i18n';
@@ -9,7 +10,7 @@
   import { locate, openSettings, setPlan, startWalk, stopWalk, walk } from '../lib/walk.svelte';
 
   let walks = $state<Walk[]>([]), picked = $state<Walk | null>(null), places = $state<Place[]>([]), q = $state('');
-  let kg = $state(70), now = $state(Date.now()), error = $state(''), busy = $state(false);
+  let kg = $state(70), now = $state(Date.now()), error = $state(''), busy = $state(false), tread = $state(false);
 
   async function load() {
     walks = (await list<Walk>('walks')).reverse();
@@ -90,14 +91,18 @@
 </script>
 
 <div class="walkhead">
-  <h1>{t(walk.kind)}</h1>
+  <h1>{t(tread ? 'treadmill' : walk.kind)}</h1>
   <span class="chip">{t('today')} <b class="num">{km(todayM)}</b> km</span>
 </div>
 <div class="chips" role="group" aria-label="Walk or run">
-  <button aria-pressed={walk.kind === 'walk'} disabled={!!live} onclick={() => setPlan({ kind: 'walk' })}><Icon name="directions_walk" />{t('walk')}</button>
-  <button aria-pressed={walk.kind === 'run'} disabled={!!live} onclick={() => setPlan({ kind: 'run' })}><Icon name="sprint" />{t('run')}</button>
+  <button aria-pressed={!tread && walk.kind === 'walk'} disabled={!!live} onclick={() => ((tread = false), setPlan({ kind: 'walk' }))}><Icon name="directions_walk" />{t('walk')}</button>
+  <button aria-pressed={!tread && walk.kind === 'run'} disabled={!!live} onclick={() => ((tread = false), setPlan({ kind: 'run' }))}><Icon name="sprint" />{t('run')}</button>
+  <button aria-pressed={tread} disabled={!!live} onclick={() => ((tread = true), (picked = null))}><Icon name="fitness_center" />{t('treadmill')}</button>
 </div>
 
+{#if tread}
+  <TreadmillForm {kg} onsaved={async () => ((tread = false), await load())} />
+{:else}
 {#if planning}
   <div class="card">
     <h2>{t('run_goal')}</h2>
@@ -151,16 +156,19 @@
   {#if walk.denied}<button onclick={openSettings}>Open settings</button>{/if}
 </div>
 <p class="muted">Keeps tracking with the screen off. Calories are an estimate.</p>
+{/if}
 
 {#if walks.length}
   <h2>{t('history')}</h2>
   {#each walks as w (w.id)}
     <div class="card walkcard" class:sel={picked?.id === w.id}>
-      <button class="link" onclick={() => ((picked = w), scrollTo({ top: 0, behavior: 'smooth' }))} aria-label="Show {day(w.start)} on the big map">
-        <RouteMap pts={w.pts} height={140} />
-      </button>
+      {#if w.pts.length}
+        <button class="link" onclick={() => ((picked = w), (tread = false), scrollTo({ top: 0, behavior: 'smooth' }))} aria-label="Show {day(w.start)} on the big map">
+          <RouteMap pts={w.pts} height={140} />
+        </button>
+      {/if}
       <div class="row">
-        <p><b><Icon name={w.kind === 'run' ? 'sprint' : 'directions_walk'} size={18} />{day(w.start)}</b><br />
+        <p><b><Icon name={w.kind === 'run' ? 'sprint' : w.kind === 'treadmill' ? 'fitness_center' : 'directions_walk'} size={18} />{day(w.start)}{w.kind === 'treadmill' ? ` · ${t('treadmill')}` : ''}</b><br />
           <span class="num">{km(w.m)}</span> km · {clock(minutes(w.start, Date.parse(w.end)))} · {w.kcal} kcal</p>
         <button onclick={() => remove(w)} aria-label="Delete {day(w.start)}"><Icon name="delete" /></button>
       </div>

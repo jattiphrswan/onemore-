@@ -5,6 +5,8 @@
   import type { Component } from 'svelte';
   import { App as CapApp } from '@capacitor/app';
   import { errMsg, getProfile, type Profile } from './lib/db';
+  import { auth } from './lib/auth.svelte';
+  import Login from './screens/Login.svelte';
 
   type Loader = () => Promise<{ default: Component<any> }>;
   const screens: Record<string, Loader> = {
@@ -42,6 +44,7 @@
   // Android back button: previous screen, or close the app on the first screen.
   CapApp.addListener('backButton', ({ canGoBack }) => (canGoBack ? history.back() : CapApp.exitApp()));
 
+  const signedIn = $derived(!!auth.session && !auth.recovering);
   const view = $derived(
     !profile ? import('./screens/Setup.svelte')
     : (screens[route] ?? screens['/'])(),
@@ -61,8 +64,10 @@
 
 {#if !online}<p class="offline" role="status">You are offline</p>{/if}
 <main>
-  {#if !ready}
+  {#if !ready || !auth.ready}
     <p role="status">Loading…</p>
+  {:else if !signedIn}
+    <Login />
   {:else if error}
     <p class="error" role="alert">{error}</p>
     <button onclick={load}>Retry</button>
@@ -76,7 +81,7 @@
     {/await}
   {/if}
 </main>
-{#if ready && profile}
+{#if ready && profile && signedIn}
   <nav aria-label="Main">
     {#each [['/', 'home', t('home')], ['/workout', 'fitness_center', t('workout')], ['/food', 'restaurant', t('food')], ['/progress', 'monitoring', t('progress')], ['/profile', 'person', t('profile')]] as [href, icon, text]}
       <a href="#{href}" aria-current={route === href ? 'page' : undefined}><Icon name={icon as IconName} />{text}</a>

@@ -64,6 +64,13 @@ export function nextKg(past: Done[], sets: number, min: number, max: number, low
   return kg;
 }
 
+/** How the user types weight: total, one dumbbell (two used), or plates on each side of a bar. */
+export type KgMode = 'total' | 'dumbbell' | 'plates';
+export const totalKg = (mode: KgMode, v: number, bar: number) =>
+  mode === 'dumbbell' ? v * 2 : mode === 'plates' ? v * 2 + bar : v;
+export const entryKg = (mode: KgMode, total: number, bar: number) =>
+  mode === 'dumbbell' ? total / 2 : mode === 'plates' ? Math.max(0, (total - bar) / 2) : total;
+
 /** MET for a workout: heavy squat/deadlift 5, only bodyweight/cardio 3, else normal lifting 3.5. */
 export const workoutMet = (exs: { heavy?: boolean; unit?: string }[]) =>
   exs.some((e) => e.heavy) ? MET.heavy : exs.every((e) => e.unit) ? MET.bodyweight : MET.normal;
@@ -161,6 +168,16 @@ export const routeMetres = (pts: Point[]) => pts.slice(1).reduce((m, p, i) => m 
 
 /** MET by speed (Compendium of Physical Activities): slow, normal, brisk walk, jog. */
 export const walkMet = (kmh: number) => (kmh < 4 ? 2.8 : kmh < 5.6 ? 3.5 : kmh < 7 ? 5 : 8.3);
+
+/**
+ * Treadmill MET from speed and incline (ACSM equations; running from 8 km/h).
+ * VO2 = 3.5 + h·v + g·v·grade, v in m/min; MET = VO2 / 3.5.
+ */
+export function treadmillMet(kmh: number, inclinePct: number): number {
+  const v = (kmh * 1000) / 60, grade = inclinePct / 100;
+  const [h, g] = kmh >= 8 ? [0.2, 0.9] : [0.1, 1.8];
+  return (3.5 + h * v + g * v * grade) / 3.5;
+}
 
 export const walkKcal = (km: number, min: number, kg: number) =>
   min > 0 ? workoutKcal(walkMet(km / (min / 60)), kg, min) : 0;

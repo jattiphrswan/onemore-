@@ -1,5 +1,5 @@
 # Architecture
-Test mode now: no login, all data saved on the phone (idb-keyval in src/lib/db.ts).
+Login with Supabase (docs/AUTH-SETUP.md). App data is still saved on the phone (idb-keyval in src/lib/db.ts).
 Supabase (free plan) is added back later; src/lib/supabase.ts and Login.svelte are kept for that.
 Svelte app → Supabase (login, database)
 Svelte app → Edge Function "ai" → Claude API

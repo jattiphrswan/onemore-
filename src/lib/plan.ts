@@ -15,7 +15,7 @@ const FOCUS = plans.focus as Record<string, Day>;
 /** Workouts the user can choose instead of the plan day. */
 export const FOCUS_NAMES: Record<string, string> = {
   push: '⬆️ Push', pull: '🚣 Pull', legs: '🦵 Legs', chest: '🛡️ Chest', back: '🔙 Back',
-  arms: '🙆 Shoulders & arms', biceps: '💪 Biceps', triceps: '🦾 Triceps', abs: '🧱 Abs',
+  shoulders: '🙆 Shoulders', arms: '💪 Arms', biceps: '💪 Biceps', triceps: '🦾 Triceps', abs: '🧱 Abs',
   full: '🏋️ Full body', cardio: '🚶 Cardio', rest: '😴 Rest',
 };
 export const WEEK = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -31,8 +31,15 @@ export function exercise(id: string): Exercise {
   return { id, ...e };
 }
 
-/** A plan weekday ('mon') or a focus ('push'). A string in a plan points to a focus. */
+/**
+ * A plan weekday ('mon'), a focus ('push') or several focuses ('biceps+abs').
+ * A string in a plan points to a focus.
+ */
 function rawDay(goal: Goal, day: string): Day | null {
+  if (day.includes('+')) {
+    const all = day.split('+').flatMap((k) => FOCUS[k] ?? []);
+    return all.filter(([id], i) => all.findIndex(([x]) => x === id) === i);
+  }
   const v = FOCUS[day] ?? PLANS[goal][day];
   return (typeof v === 'string' ? FOCUS[v] : v) ?? null;
 }

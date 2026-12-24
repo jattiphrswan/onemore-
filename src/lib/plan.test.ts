@@ -42,6 +42,12 @@ describe('focus workouts', () => {
     expect(dayItems('lean', 'rest', false)).toBeNull();
     expect(dayItems('bulky', 'arms', false)!.map((i) => i.ex.name)).toContain('Hammer curl');
   });
+
+  it('several focuses combine without repeats', () => {
+    const ids = dayItems('lean', 'biceps+arms+abs', false)!.map((i) => i.ex.id);
+    expect(ids).toContain('Plank');
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 });
 
 describe('exercise swaps', () => {

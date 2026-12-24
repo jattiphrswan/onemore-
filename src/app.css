@@ -51,7 +51,7 @@ button.primary, .btn.primary {
 button.primary:active, .btn.primary:active { background: var(--yellow-pressed); transform: translateY(1px); }
 .btn { display: flex; align-items: center; justify-content: center; margin-top: 12px; text-decoration: none; }
 button:disabled { opacity: 0.6; cursor: not-allowed; }
-button.link { width: 100%; background: none; border: none; color: var(--text); text-decoration: underline; }
+button.link { width: 100%; background: none; border: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--text); text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 fieldset { margin: 12px 0; border: 1px solid var(--border); border-radius: 16px; }
 .pick { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 0 16px 0 0; }
@@ -71,6 +71,24 @@ button.primary + p, button.primary + .row, p + button.primary, .row + button.pri
 .error { color: var(--error); }
 .offline { margin: 0; padding: 8px; text-align: center; background: var(--solid); border-bottom: 1px solid var(--border); }
 .narrow { max-width: 400px; margin: 10vh auto 0; }
+/* Login */
+.auth { display: flex; flex-direction: column; gap: 14px; margin-top: 2vh; padding-bottom: 24px; }
+.auth .brand { text-align: center; }
+.auth .logo { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; color: #000;
+  background: linear-gradient(180deg, #ffe45c, #ffd60a 55%, #f2c500); box-shadow: 0 10px 24px rgba(255, 214, 10, 0.35); }
+.auth .brand h1 { margin: 10px 0 2px; }
+.auth .brand p { margin: 0; }
+.auth .card { display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+.auth .card h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; color: var(--text); }
+.auth label { margin: 0; }
+.auth .card p { margin: 0; }
+.social { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; font-weight: 600; }
+.or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+button.link.small { min-height: 40px; padding: 0 4px; font-size: 15px; color: var(--muted); }
+button.link.end { width: auto; align-self: flex-end; margin-top: -4px; }
+.switch { margin: 0; text-align: center; color: var(--muted); }
+.switch button.link { width: auto; padding: 0 4px; color: var(--accent); font-weight: 700; }
 nav {
   position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); display: flex;
   padding: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 24px;

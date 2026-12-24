@@ -3,7 +3,7 @@
     "home": "Home", "workout": "Workout", "food": "Food", "progress": "Progress", "profile": "Profile",
     "today": "Today", "start_training": "START TRAINING", "add_food": "Add food", "weigh_in": "Weigh in", "walk_run": "Walk & run",
     "ask_coach": "Ask the coach", "beer_smoking": "Beer & smoking", "your_profile": "Your profile", "language": "Language", "theme": "Theme",
-    "walk": "Walk", "run": "Run", "start_walk": "Start walk", "start_run": "Start run", "finish_save": "Finish and save",
+    "walk": "Walk", "run": "Run", "treadmill": "Treadmill", "start_walk": "Start walk", "start_run": "Start run", "finish_save": "Finish and save",
     "history": "History", "time": "time", "pace": "min / km", "kcal": "kcal", "scan_machine": "What machine is this?",
     "food_photo": "Food photo", "pin_hint": "Tap the map to drop a pin where you want to go.", "search_place": "Search a place",
     "run_goal": "Run goal", "left": "left", "reached": "Goal reached!" } },

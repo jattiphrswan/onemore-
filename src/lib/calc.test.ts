@@ -149,3 +149,18 @@ it('walk distance and calories', () => {
   expect(c.walkKcal(2.5, 30, 70)).toBe(c.workoutKcal(3.5, 70, 30));
   expect(c.walkKcal(1, 0, 70)).toBe(0);
 });
+
+it('weight entry modes convert to and from total kg', () => {
+  expect(c.totalKg('total', 40, 20)).toBe(40);
+  expect(c.totalKg('dumbbell', 12.5, 20)).toBe(25);
+  expect(c.totalKg('plates', 10, 20)).toBe(40);
+  expect(c.entryKg('plates', 40, 20)).toBe(10);
+  expect(c.entryKg('plates', 15, 20)).toBe(0);
+  expect(c.entryKg('dumbbell', 25, 20)).toBe(12.5);
+});
+
+it('treadmill MET from speed and incline', () => {
+  expect(c.treadmillMet(5, 0).toFixed(1)).toBe('3.4');
+  expect(c.treadmillMet(5, 10).toFixed(1)).toBe('7.7');
+  expect(c.treadmillMet(10, 0).toFixed(1)).toBe('10.5');
+});

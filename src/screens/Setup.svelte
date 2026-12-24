@@ -6,6 +6,7 @@
   import { ACTIVITY, ageOn, birthFromAge, bmi, canLoseWeight } from '../lib/calc';
   import { getTheme, setTheme, type Theme } from '../lib/theme';
   import { LANGS, lang, setLang, t } from '../lib/i18n';
+  import { auth, signOut } from '../lib/auth.svelte';
 
   let { profile, onsaved }: { profile: Profile | null; onsaved: (p: Profile) => void } = $props();
   const p = profile;
@@ -18,7 +19,7 @@
   });
   let age = $state(p ? ageOn(p.birth_date) : 25);
   let kg = $state<number | null>(null), oldKg: number | null = null;
-  let step = $state(0), busy = $state(false), error = $state(''), theme = $state<Theme>(getTheme());
+  let step = $state(0), busy = $state(false), error = $state(''), theme = $state<Theme>(getTheme()), leaving = $state(false);
 
   if (p) latestWeight().then((w) => (kg = oldKg = w)).catch((e) => (error = errMsg(e)));
 
@@ -125,4 +126,10 @@
     {busy ? 'Saving…' : wizard && step < steps.length - 1 ? 'NEXT' : 'SAVE'}
   </button>
   {#if wizard && step > 0}<button type="button" class="link" onclick={() => step--}>← Back</button>{/if}
+  {#if !wizard}
+    <p class="muted">Signed in as {auth.session?.user.email ?? 'your account'}</p>
+    <button type="button" disabled={leaving} onclick={() => ((leaving = true), signOut().catch((e) => ((error = errMsg(e)), (leaving = false))))}>
+      <Icon name="logout" />{leaving ? 'Signing out…' : 'Sign out'}
+    </button>
+  {/if}
 </form>

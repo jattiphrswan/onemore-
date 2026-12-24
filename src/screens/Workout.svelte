@@ -18,6 +18,12 @@
     day = key;
     db.setTodayChoice(key);
   }
+  /** Focus chips: tap several to combine them (e.g. Biceps + Abs). Rest stays alone. */
+  const focus = $derived(day.split('+').filter((k) => k in FOCUS_NAMES));
+  function toggle(key: string) {
+    const on = focus.includes(key) ? focus.filter((k) => k !== key) : [...focus.filter((k) => k !== 'rest'), key];
+    pick(key === 'rest' ? 'rest' : on.join('+') || today());
+  }
   let workout = $state<db.Workout | null>(null), sets = $state<db.SetRow[]>([]);
   let bodyKg = $state(0), beginner = $state(false);
   let swaps = $state(db.getSwaps());
@@ -79,10 +85,10 @@
     <button aria-pressed={d === day} onclick={() => pick(d)}>{DAY_NAMES[d]}{d === today() ? ' (today)' : ''}</button>
   {/each}
 </div>
-<p class="muted">Or train what you feel like today:</p>
+<p class="muted">Or train what you feel like today (tap more than one to combine):</p>
 <div class="chips" role="group" aria-label="Muscle focus">
   {#each Object.entries(FOCUS_NAMES) as [key, name]}
-    <button aria-pressed={key === day} onclick={() => pick(key)}>{name}</button>
+    <button aria-pressed={focus.includes(key)} onclick={() => toggle(key)}>{name}</button>
   {/each}
 </div>
 
